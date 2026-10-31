@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import Avatar from '../common/Avatar';
 import FollowButton from '../common/FollowButton';
 import { User } from '../../types';
-import { useAuthStore } from '../../store/authStore';
+import { useAuth } from '../../context/AuthContext';
 
 interface UserCardProps {
   user: User;
 }
 
 const UserCard: React.FC<UserCardProps> = ({ user }) => {
-  const { user: currentUser } = useAuthStore();
+  const { user: currentUser } = useAuth();
   const isFollowing = currentUser
     ? (user.followers as string[]).includes(currentUser._id)
     : false;

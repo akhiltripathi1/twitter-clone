@@ -11,13 +11,13 @@ import {
   Moon,
   Sun,
 } from 'lucide-react';
-import { useAuthStore } from '../../store/authStore';
-import { useThemeStore } from '../../store/themeStore';
+import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import Avatar from '../common/Avatar';
 
 const Sidebar: React.FC = () => {
-  const { user, logout } = useAuthStore();
-  const { isDark, toggleTheme } = useThemeStore();
+  const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const navItems = [

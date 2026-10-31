@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
+import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 
 const OAuthCallbackPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { loadUser } = useAuthStore();
+  const { loadUser } = useAuth();
 
   useEffect(() => {
     const token = searchParams.get('token');

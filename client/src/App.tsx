@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { useAuthStore } from './store/authStore';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -13,29 +14,30 @@ import NotificationsPage from './pages/NotificationsPage';
 import SettingsPage from './pages/SettingsPage';
 import OAuthCallbackPage from './pages/OAuthCallbackPage';
 
-interface ProtectedRouteProps {
+interface RouteProps {
   children: React.ReactNode;
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { token } = useAuthStore();
+const ProtectedRoute: React.FC<RouteProps> = ({ children }) => {
+  const { token, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <div className="w-10 h-10 border-2 border-sky-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
   if (!token) return <Navigate to="/login" replace />;
   return <>{children}</>;
 };
 
-const GuestRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { token } = useAuthStore();
+const GuestRoute: React.FC<RouteProps> = ({ children }) => {
+  const { token } = useAuth();
   if (token) return <Navigate to="/" replace />;
   return <>{children}</>;
 };
 
-const App: React.FC = () => {
-  const { loadUser, token } = useAuthStore();
-
-  useEffect(() => {
-    if (token) loadUser();
-  }, []);
-
+const AppRoutes: React.FC = () => {
   return (
     <Router>
       <Toaster
@@ -61,6 +63,16 @@ const App: React.FC = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 

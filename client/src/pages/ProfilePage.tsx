@@ -8,7 +8,7 @@ import Avatar from '../components/common/Avatar';
 import FollowButton from '../components/common/FollowButton';
 import { User, Tweet } from '../types';
 import api from '../api/axios';
-import { useAuthStore } from '../store/authStore';
+import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 
 type TabType = 'tweets' | 'likes';
@@ -16,7 +16,7 @@ type TabType = 'tweets' | 'likes';
 const ProfilePage: React.FC = () => {
   const { username } = useParams<{ username: string }>();
   const navigate = useNavigate();
-  const { user: currentUser } = useAuthStore();
+  const { user: currentUser } = useAuth();
   const [profile, setProfile] = useState<User | null>(null);
   const [tweets, setTweets] = useState<Tweet[]>([]);
   const [activeTab, setActiveTab] = useState<TabType>('tweets');

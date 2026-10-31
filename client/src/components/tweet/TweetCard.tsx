@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Heart, MessageCircle, Repeat2, Trash2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { Tweet } from '../../types';
-import { useAuthStore } from '../../store/authStore';
+import { useAuth } from '../../context/AuthContext';
 import Avatar from '../common/Avatar';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
@@ -15,7 +15,7 @@ interface TweetCardProps {
 }
 
 const TweetCard: React.FC<TweetCardProps> = ({ tweet, onDelete, onUpdate }) => {
-  const { user } = useAuthStore();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [localTweet, setLocalTweet] = useState(tweet);
 

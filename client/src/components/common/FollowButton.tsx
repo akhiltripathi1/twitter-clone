@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuthStore } from '../../store/authStore';
+import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
 
@@ -16,7 +16,7 @@ const FollowButton: React.FC<FollowButtonProps> = ({
   onToggle,
   size = 'md',
 }) => {
-  const { user } = useAuthStore();
+  const { user } = useAuth();
   const [following, setFollowing] = useState(initialFollowing);
   const [loading, setLoading] = useState(false);
 

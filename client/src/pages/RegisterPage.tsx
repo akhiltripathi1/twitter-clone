@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { useAuthStore } from '../store/authStore';
+import { useAuth } from '../context/AuthContext';
 import { Twitter } from 'lucide-react';
 
 interface RegisterForm {
@@ -13,7 +13,7 @@ interface RegisterForm {
 }
 
 const RegisterPage: React.FC = () => {
-  const { register: registerUser } = useAuthStore();
+  const { register: registerUser } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>();

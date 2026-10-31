@@ -4,7 +4,7 @@ import { ArrowLeft, Camera } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import Layout from '../components/layout/Layout';
 import Avatar from '../components/common/Avatar';
-import { useAuthStore } from '../store/authStore';
+import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
@@ -16,7 +16,7 @@ interface SettingsForm {
 }
 
 const SettingsPage: React.FC = () => {
-  const { user, setUser } = useAuthStore();
+  const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);

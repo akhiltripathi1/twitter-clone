@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Image, X } from 'lucide-react';
 import Avatar from '../common/Avatar';
-import { useAuthStore } from '../../store/authStore';
+import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
 import { Tweet } from '../../types';
@@ -19,7 +19,7 @@ const TweetComposer: React.FC<TweetComposerProps> = ({
   placeholder = "What's happening?",
   compact = false,
 }) => {
-  const { user } = useAuthStore();
+  const { user } = useAuth();
   const [content, setContent] = useState('');
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
