@@ -8,12 +8,16 @@ import {
   Settings,
   LogOut,
   Twitter,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
+import { useThemeStore } from '../../store/themeStore';
 import Avatar from '../common/Avatar';
 
 const Sidebar: React.FC = () => {
   const { user, logout } = useAuthStore();
+  const { isDark, toggleTheme } = useThemeStore();
   const navigate = useNavigate();
 
   const navItems = [
@@ -87,6 +91,14 @@ const Sidebar: React.FC = () => {
               <LogOut className="w-4 h-4" />
             </button>
           </div>
+          <button
+            onClick={toggleTheme}
+            className="mt-2 flex items-center gap-3 p-3 rounded-full text-slate-500 hover:text-slate-100 hover:bg-slate-800 transition-colors w-full"
+            title="Toggle theme"
+          >
+            {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            <span className="hidden xl:block text-sm">{isDark ? 'Light mode' : 'Dark mode'}</span>
+          </button>
         </div>
       )}
     </nav>
