@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import SearchBar from '../common/SearchBar';
 import UserCard from '../user/UserCard';
 import api from '../../api/axios';
-import { User } from '../../types';
+import type { User } from '../../types';
 
 const RightSidebar: React.FC = () => {
   const [suggestions, setSuggestions] = useState<User[]>([]);

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Repeat2, UserPlus, MessageCircle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { Notification } from '../../types';
+import type { Notification } from '../../types';
 import Avatar from '../common/Avatar';
 
 interface NotificationItemProps {

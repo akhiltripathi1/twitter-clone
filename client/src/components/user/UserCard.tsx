@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Avatar from '../common/Avatar';
 import FollowButton from '../common/FollowButton';
-import { User } from '../../types';
+import type { User } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 
 interface UserCardProps {

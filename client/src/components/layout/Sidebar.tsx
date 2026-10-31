@@ -7,10 +7,10 @@ import {
   User,
   Settings,
   LogOut,
-  Twitter,
   Moon,
   Sun,
 } from 'lucide-react';
+import TwitterIcon from '../common/TwitterIcon';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import Avatar from '../common/Avatar';
@@ -34,7 +34,7 @@ const Sidebar: React.FC = () => {
         {/* Logo */}
         <div className="p-3 mb-4">
           <div className="w-8 h-8 flex items-center justify-center">
-            <Twitter className="w-8 h-8 text-sky-500 fill-sky-500" />
+            <TwitterIcon className="w-8 h-8 text-sky-500 fill-sky-500" />
           </div>
         </div>
 

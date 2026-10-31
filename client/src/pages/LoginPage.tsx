@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { Twitter } from 'lucide-react';
+import TwitterIcon from '../components/common/TwitterIcon';
 
 interface LoginForm {
   email: string;
@@ -38,7 +38,7 @@ const LoginPage: React.FC = () => {
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
-          <Twitter className="w-12 h-12 text-sky-500 fill-sky-500" />
+          <TwitterIcon className="w-12 h-12 text-sky-500 fill-sky-500" />
         </div>
 
         <h1 className="text-3xl font-bold text-slate-100 mb-8 text-center">Sign in to X</h1>

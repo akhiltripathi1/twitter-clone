@@ -6,7 +6,7 @@ import Layout from '../components/layout/Layout';
 import TweetCard from '../components/tweet/TweetCard';
 import Avatar from '../components/common/Avatar';
 import FollowButton from '../components/common/FollowButton';
-import { User, Tweet } from '../types';
+import type { User, Tweet } from '../types';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';

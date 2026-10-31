@@ -4,7 +4,7 @@ import Layout from '../components/layout/Layout';
 import SearchBar from '../components/common/SearchBar';
 import TweetCard from '../components/tweet/TweetCard';
 import UserCard from '../components/user/UserCard';
-import { SearchResults, Tweet } from '../types';
+import type { SearchResults, Tweet } from '../types';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 

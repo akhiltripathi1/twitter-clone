@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import TweetCard from '../components/tweet/TweetCard';
 import TweetComposer from '../components/tweet/TweetComposer';
-import { Tweet } from '../types';
+import type { Tweet } from '../types';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 

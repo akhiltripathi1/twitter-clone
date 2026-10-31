@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../api/axios';
-import { User } from '../types';
+import type { User } from '../types';
 
 export interface AuthContextType {
   user: User | null;

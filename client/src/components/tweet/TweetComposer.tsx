@@ -4,7 +4,7 @@ import Avatar from '../common/Avatar';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
-import { Tweet } from '../../types';
+import type { Tweet } from '../../types';
 
 interface TweetComposerProps {
   onTweetCreated?: (tweet: Tweet) => void;

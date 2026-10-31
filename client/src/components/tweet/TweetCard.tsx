@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Heart, MessageCircle, Repeat2, Trash2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { Tweet } from '../../types';
+import type { Tweet } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import Avatar from '../common/Avatar';
 import api from '../../api/axios';

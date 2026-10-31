@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import Layout from '../components/layout/Layout';
 import TweetComposer from '../components/tweet/TweetComposer';
 import TweetCard from '../components/tweet/TweetCard';
-import { Tweet } from '../types';
+import type { Tweet } from '../types';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 

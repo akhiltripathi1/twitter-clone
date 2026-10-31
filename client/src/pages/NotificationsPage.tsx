@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import Layout from '../components/layout/Layout';
 import NotificationItem from '../components/common/NotificationItem';
-import { Notification } from '../types';
+import type { Notification } from '../types';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 
